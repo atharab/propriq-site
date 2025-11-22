@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Propriq – Real Estate Automation</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root {
+      --blue: #1A4F9E;
+      --navy: #113D7A;
+      --light-blue: #E7F0FF;
+      --bg: #F5F7FA;
+      --text: #1A1A1A;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: var(--white);
+      padding: 24px 8vw 60px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      font-size: 18px;
+    }
+    .nav-links a {
+      margin-left: 24px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .nav-links a:hover { opacity: 1; text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 44px);
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 16px;
+      max-width: 520px;
+      opacity: 0.95;
+      margin-bottom: 24px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .hero-tagline {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 12px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero-card h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      font-size: 13px;
+    }
+    .metric {
+      background: rgba(0,0,0,0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 18px;
+    }
+    main {
+      padding: 40px 8vw 60px;
+    }
+    section {
+      margin-bottom: 48px;
+    }
+    h3.section-title {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .section-subtitle {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      font-size: 14px;
+    }
+    .card h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--blue);
+    }
+    ul {
+      padding-left: 18px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--light-blue);
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .timeline {
+      font-size: 13px;
+    }
+    .timeline-step {
+      margin-bottom: 10px;
+    }
+    .timeline-step strong { color: var(--blue); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+    .price-tag {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    footer {
+      border-top: 1px solid #dde2ec;
+      padding: 20px 8vw;
+      font-size: 12px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #ffffff;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0,1fr); }
+      .grid-3, .pricing-grid, .two-col {
+        grid-template-columns: minmax(0,1fr);
+      }
+      header { padding-bottom: 36px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">PROPRIQ</div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Automation for Canadian real estate pros, without the enterprise headache.</h1>
+      <p>Propriq helps realtors, landlords, and mortgage brokers automate lead follow‑up, rent reminders, and client workflows in one simple, affordable platform.</p>
+      <div class="hero-cta">
+        <button class="btn-primary">Join the early access list</button>
+        <button class="btn-secondary">Book a 15‑minute chat</button>
+      </div>
+      <div class="hero-tagline">Built lean for Canada. Launching first with agents and small landlords.</div>
+    </div>
+    <div class="hero-card">
+      <h2>Your AI‑ready back office in one view</h2>
+      <div class="hero-metrics">
+        <div class="metric">
+          <strong>70%</strong>
+          Typical lead loss from slow responses — Propriq closes that gap.
+        </div>
+        <div class="metric">
+          <strong>15</strong>
+          Customers needed to break even on our lean SaaS model.
+        </div>
+        <div class="metric">
+          <strong>3</strong>
+          Plug‑in modules: Lead Engine, Landlord Engine, Agent OS.
+        </div>
+        <div class="metric">
+          <strong>&lt;$150</strong>
+          Estimated monthly infrastructure cost at early scale.
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="problem">
+    <h3 class="section-title">The problem</h3>
+    <p class="section-subtitle">Canadian real estate professionals are drowning in manual work and missed opportunities.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Realtors</h4>
+        <p>Leads arrive 24/7 from websites, social, and referrals — but humans can’t respond instantly.</p>
+        <ul>
+          <li>Slow lead response → cold prospects</li>
+          <li>No unified view of conversations</li>
+          <li>Ad‑hoc tools, no automation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Landlords</h4>
+        <p>Rent, maintenance, and tenant communication lives in spreadsheets, chats, and memory.</p>
+        <ul>
+          <li>Missed or late payments</li>
+          <li>Maintenance tickets lost in chats</li>
+          <li>No simple reporting view</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Mortgage Brokers</h4>
+        <p>New brokers start with no operating system — every form, follow‑up, and update is manual.</p>
+        <ul>
+          <li>No templates or workflows</li>
+          <li>Pipeline tracked in notes</li>
+          <li>Hard to scale beyond a few deals</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution">
+    <h3 class="section-title">The Propriq solution</h3>
+    <p class="section-subtitle">A modular automation platform with three plug‑in products, all powered by one multi‑tenant backend.</p>
+    <div class="pill-row">
+      <span class="pill">Lead Engine</span>
+      <span class="pill">Landlord Engine</span>
+      <span class="pill">Agent OS</span>
+      <span class="pill">AI‑assisted workflows</span>
+      <span class="pill">Multi‑tenant SaaS</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Lead Engine</h4>
+        <p>For realtors & brokers.</p>
+        <ul>
+          <li>AI‑powered website/chat widget</li>
+          <li>Instant replies & qualification</li>
+          <li>Automatic booking into your calendar</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Landlord Engine</h4>
+        <p>For small landlords & property managers.</p>
+        <ul>
+          <li>Rent reminder automation</li>
+          <li>Tenant maintenance requests</li>
+          <li>Auto‑generated receipts & simple reports</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Agent OS</h4>
+        <p>For new agents & mortgage brokers.</p>
+        <ul>
+          <li>Mini‑CRM & simple pipelines</li>
+          <li>Document & email templates</li>
+          <li>Stage‑based client updates</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two-col">
+      <div>
+        <h3 class="section-title">Lean, automation‑first architecture</h3>
+        <p class="section-subtitle">Built for low cost, quick iteration, and Canadian compliance expectations.</p>
+        <ul>
+          <li><strong>Experience layer:</strong> tenant‑branded portals for each customer</li>
+          <li><strong>API & logic layer:</strong> auth, tenant resolver, module logic</li>
+          <li><strong>Automation & AI layer:</strong> n8n workflows and LLM‑based assistants</li>
+          <li><strong>Data layer:</strong> Supabase multi‑tenant DB with row‑level security</li>
+          <li><strong>Integrations:</strong> SMS, WhatsApp, email, calendars, PDF & storage</li>
+        </ul>
+      </div>
+      <div>
+        <span class="badge">90‑day launch plan</span>
+        <h3 class="section-title">From idea to paying users in three sprints</h3>
+        <div class="timeline">
+          <div class="timeline-step">
+            <strong>Days 1–30:</strong> Lead Engine MVP → onboard first 5 realtors.
+          </div>
+          <div class="timeline-step">
+            <strong>Days 30–60:</strong> Landlord Engine → onboard 10 landlords.
+          </div>
+          <div class="timeline-step">
+            <strong>Days 60–90:</strong> Agent OS → 5–10 mortgage/real‑estate pros.
+          </div>
+          <div class="timeline-step">
+            <strong>Break‑even:</strong> ~15 active customers using one or more modules.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h3 class="section-title">Simple subscription pricing</h3>
+    <p class="section-subtitle">Early adopter pricing designed for solo and small‑team real estate professionals.</p>
+    <div class="pricing-grid">
+      <div class="card">
+        <h4>Lead Engine</h4>
+        <div class="price-tag">$29–$49 / month</div>
+        <ul>
+          <li>AI lead capture & instant replies</li>
+          <li>Booking & reminders</li>
+          <li>Basic lead dashboard</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Landlord Engine</h4>
+        <div class="price-tag">$25–$79 / month</div>
+        <ul>
+          <li>Rent reminders & tracking</li>
+          <li>Maintenance ticketing</li>
+          <li>Receipts & exportable summaries</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Agent OS</h4>
+        <div class="price-tag">$49–$99 / month</div>
+        <ul>
+          <li>Mini‑CRM & pipelines</li>
+          <li>Templates & workflows</li>
+          <li>Client update automation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3 class="section-title">Talk to the founder</h3>
+    <p class="section-subtitle">Propriq is being built lean and in the open. If you’re a Canadian real estate professional, your input can directly shape the product.</p>
+    <div class="two-col">
+      <div>
+        <p><strong>Founder:</strong> Dr. Athar Ahmad Bhatti</p>
+        <p><strong>Focus:</strong> AI‑driven automation for real estate workflows.</p>
+        <p style="margin-top:10px;">Interested in becoming an early design partner or beta user?</p>
+        <ul>
+          <li>Share your current workflow and pain points</li>
+          <li>Get early access to Propriq modules</li>
+          <li>Lock in founder‑tier pricing at launch</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Contact:</strong></p>
+        <p>Email: <em>you@example.com</em></p>
+        <p>Phone: <em>+1 (647) 000‑0000</em></p>
+        <p>Or add a simple contact form here when you wire this into your stack.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© Propriq – Real Estate Automation Platform</div>
+  <div>Built in Canada. Designed for lean, automation‑first workflows.</div>
+</footer>
+</body>
+</html>
